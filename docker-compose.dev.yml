@@ -1,0 +1,9 @@
+# "Dev" env: the worker container only, wired to real Azure resources in
+# rg-tools-dev. Run: docker compose -f docker-compose.dev.yml up
+
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: .env.dev

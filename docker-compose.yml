@@ -1,0 +1,21 @@
+# Local dev for the worker repo. Does NOT own postgres/azurite/servicebus-emulator
+# — those are started by the `api` repo's docker-compose.yml on the shared
+# `tools-cabinet-local` external network, and this file just attaches to them.
+#
+# Start api's compose FIRST, then this one:
+#   (in ../api)     docker compose up
+#   (in ../worker)  docker compose up
+
+networks:
+  tools-cabinet-local:
+    external: true
+
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    networks: [tools-cabinet-local]
+    env_file: .env.local
+    # no depends_on across compose files — api's compose is responsible for having
+    # postgres/azurite/servicebus-emulator up first
